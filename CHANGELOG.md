@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 · dev-godot : vraie validation de compilation
+
+- Sciel ne lance plus `--check-only`, qui ne vérifiait rien : il charge chaque script du projet (autoloads et `class_name` compris) via la nouvelle ressource `godot/godot-check-scripts.gd`, ou utilise la commande de compilation documentée dans le projet.
+- Le rapport affiche `Compilation ✅/❌ (N scripts)`.
+
 ## 2026-11-23 · team : autonomie complète et rapport final
 
 - `/team` ne relance plus Aline si l'US est déjà prête (rédigée dans la session ou présente pour la branche) : il passe directement au dev.

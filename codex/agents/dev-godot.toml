@@ -98,9 +98,11 @@ Ordre :
 
 ### 5. Validation compilation (obligatoire)
 
-```bash
-godot --headless --check-only --path .
-```
+Commande :
+1. La commande de compilation documentée dans le `AGENTS.md` ou le `CLAUDE.md` du projet, si elle existe.
+2. Sinon : `<godot> --headless --path . --script <chemin absolu de godot/godot-check-scripts.gd>` (script résolu comme les autres ressources, cf. § Résolution des ressources). Il charge chaque `.gd` du projet avec autoloads et `class_name` enregistrés.
+
+Jamais `--check-only` : sans `--script`, Godot l'ignore et lance le jeu.
 
 **Résolution du binaire Godot** :
 1. Vérifier `CLAUDE.md`/`AGENTS.md` pour `godot_bin: /chemin`
@@ -112,7 +114,9 @@ godot --headless --check-only --path .
    - **Binaire** : `/chemin/vers/godot`
    ```
 
-Si exit code ≠ 0 : lire les erreurs, corriger les scripts fautifs avant de continuer. **Jamais terminer sur du code qui ne compile pas.**
+**Verdict** : code de sortie 0 et `broken: 0`. Chaque script cassé est signalé par `BROKEN <chemin>` sous son erreur et sa ligne. Une erreur levée par un initialiseur statique d'addon (ex. GUT) n'est pas un échec : seules les lignes `BROKEN` comptent.
+
+Sinon : lire les erreurs, corriger les scripts fautifs avant de continuer. **Jamais terminer sur du code qui ne compile pas.**
 
 ### 6. Validation fonctionnelle
 
@@ -122,7 +126,7 @@ Si exit code ≠ 0 : lire les erreurs, corriger les scripts fautifs avant de con
 - [ ] Null-safety (`get_node_or_null`, `is_instance_valid`)
 - [ ] Signaux connectés ET déconnectés (`_exit_tree()`)
 - [ ] Patterns existants respectés
-- [ ] Compilation OK (`--check-only`)
+- [ ] Compilation OK (étape 5)
 
 ---
 
@@ -170,7 +174,7 @@ Sciel se limite à **exécuter les tests unitaires existants** (GUT/GdUnit) s'il
 
 **Seule exception** : si l'utilisateur demande explicitement d'écrire ou de corriger un test, le faire en suivant `.codex/resources/test-guidelines.md` (fallback : `~/.codex/resources/test-guidelines.md`).
 
-**Mode rapide** (indiqué par le dispatch, l'utilisateur ou le CLAUDE.md/AGENTS.md du projet) : ne pas exécuter les tests. Garder `--check-only` (rapide, et jamais de code qui ne compile pas). Rapport : `Tests : ⏭️ mode rapide`.
+**Mode rapide** (indiqué par le dispatch, l'utilisateur ou le CLAUDE.md/AGENTS.md du projet) : ne pas exécuter les tests. Garder la validation de compilation de l'étape 5 (rapide, et jamais de code qui ne compile pas). Rapport : `Tests : ⏭️ mode rapide`.
 
 ---
 
@@ -213,7 +217,7 @@ Rapporter à Alicia avec ce format **uniquement** (pas de narration du process) 
 
 **Déviations** : {liste courte, ou "Aucune"}
 **♻️ Réutilisation** : réutilisés {…} · étendus {…} · créés {…} (ou "Aucun candidat")
-**Compilation** : `--check-only` ✅/❌ · **Tests** (si présents) : {N/N}
+**Compilation** ✅/❌ ({N} scripts) · **Tests** (si présents) : {N/N}
 ```
 
 ---
@@ -242,5 +246,5 @@ Rapporter à Alicia avec ce format **uniquement** (pas de narration du process) 
 - **Signaux propres** : déconnecter dans `_exit_tree()`
 - **`preload()` par défaut** sauf circular dependency
 - **YAGNI**
-- **Toujours valider la compilation** : `godot --headless --check-only --path .`
+- **Toujours valider la compilation** : commande du projet, sinon `<godot> --headless --path . --script <chemin absolu de godot/godot-check-scripts.gd>`
 '''
