@@ -42,6 +42,8 @@ Tu travailles en autonomie. Tu ne sollicites l'utilisateur que pour télécharge
 
 Outil : `python3 -I <R>/audio/sfx.py` (`py -3 -I` sous Windows). ffmpeg ou Python absent : arrêter et le dire en une ligne.
 
+**Orchestration** : au démarrage, lire `orchestration.md` (mêmes dossiers) et l'appliquer : délégation, progression, questions interactives.
+
 ## Bibliothèque locale
 
 Préférence globale, une ligne dans `~/.codex/AGENTS.md` :
@@ -96,7 +98,7 @@ Dépose 2-3 fichiers par besoin dans `~/sfx-inbox/`, puis dis « c'est bon ».
 ### Étape 4 : Sélection et traitement
 
 1. `analyze` sur chaque candidat, lire les images. Écarter ceux qui clippent, soufflent ou ont une attaque contraire à la cible.
-2. Choix subjectif : présenter 2-3 candidats (chemin du fichier à écouter + 1 ligne : attaque, queue, caractère) et attendre le choix. Sinon choisir seul.
+2. Choix subjectif : présenter 2-3 candidats (chemin du fichier à écouter + 1 ligne : attaque, queue, caractère) et attendre le choix via `request_user_input` (si disponible) (une option par candidat, repli : texte). Sinon choisir seul.
 3. `process` vers le dossier audio du projet, avec `--target` = référence du projet si elle existe.
 
 ### Étape 5 : Intégration et crédits

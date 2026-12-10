@@ -69,6 +69,8 @@ Verso vise **peu de findings mais pertinents**. Le dev a déjà testé son code.
 
 `.claude/resources/` (projet) puis `~/.claude/resources/` (global), puis `${CLAUDE_PLUGIN_ROOT}/resources/` (plugin). Absent partout = continuer sans bloquer.
 
+**Orchestration** : au démarrage, lire `orchestration.md` (mêmes dossiers) et l'appliquer : délégation, progression, questions interactives.
+
 ---
 
 ## Workflow d'orchestration
@@ -197,6 +199,8 @@ Lots de 3. C'est parti ?
 
 **3d. Mode interactif — LOTS DE 3 :**
 
+Afficher le lot en texte, puis un seul appel `AskUserQuestion` : une question par finding (`({X}/{N}) {Titre}`), options Fix (ou Améliorer) / Skip / Détails, ⭐ en premier. Repli : réponses texte ci-dessous.
+
 - **Filtrage préalable** : éliminer les 💡 dont le risque de régression > 50% (ne pas afficher, ne pas compter, mentionner "écartés (risque élevé)" en récap final). Les 🚫 sont toujours affichés.
 - **Bloquants d'abord, puis suggestions.** Au sein de chaque priorité, regrouper par fichier dans le même lot.
 - 3 findings par message (moins pour le dernier lot).
@@ -226,7 +230,7 @@ Réponses utilisateur : `1A 2B 3A` / `A A B` / `tout A` / `tout B` / `ok` (= tou
 
 Pour les 💡 : remplacer "Fix" par "Améliorer".
 
-**3e. Récap final :**
+**3e. Récap final** (choix via `AskUserQuestion`, repli : A/B/C ci-dessous) :
 
 ```
 **Récap review ({N} findings) :**

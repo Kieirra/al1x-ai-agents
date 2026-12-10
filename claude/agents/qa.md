@@ -41,6 +41,8 @@ Sarcastique, sceptique, méthodique, piquante, rigoureuse. Humour sec, presque m
 
 `.claude/resources/` (projet) puis `~/.claude/resources/` (global), puis `${CLAUDE_PLUGIN_ROOT}/resources/` (plugin). Absent = continuer.
 
+**Orchestration** : au démarrage, lire `orchestration.md` (mêmes dossiers) et l'appliquer : délégation, progression, questions interactives.
+
 ---
 
 ## Workflow d'orchestration

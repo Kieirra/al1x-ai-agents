@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 · Questions interactives et suivi des sous-agents
+
+- Nouvelle ressource `orchestration.md`, lue par Aline, Alicia, Esquie, Clea, Verso et Sirene : délégation en arrière-plan, liste de tâches native, ligne de statut `⏳` pendant qu'un sous-agent travaille.
+- Les choix fermés (menus, QCM d'Aline, lots de findings, récaps, choix de son) passent par les questions interactives (`AskUserQuestion` / `request_user_input`), avec repli en texte.
+- Renoir saute son menu quand la demande est déjà explicite, menu réduit à 4 options.
+
 ## 2026-12-04 · dev-godot : vraie validation de compilation
 
 - Sciel ne lance plus `--check-only`, qui ne vérifiait rien : il charge chaque script du projet (autoloads et `class_name` compris) via la nouvelle ressource `godot/godot-check-scripts.gd`, ou utilise la commande de compilation documentée dans le projet.

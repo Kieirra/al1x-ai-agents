@@ -31,7 +31,7 @@ Vérifier avant de lancer :
    - Si absent : arrêter avec message "Storybook n'est pas installé dans ce projet."
 
 2. **Playwright installé** : tester `npx playwright --version`
-   - Si absent, proposer :
+   - Si absent, proposer via `AskUserQuestion` (repli : texte ci-dessous) :
    ```
    Playwright n'est pas installé. Voulez-vous l'ajouter ?
    A) Oui, installer @playwright/test — recommandé

@@ -68,14 +68,15 @@ Pas de token copié = relire.
 
 ### Étape 1 : Comprendre le besoin
 
+Demande déjà explicite : passer à l'étape 2. Sinon, via `AskUserQuestion` (repli : texte ci-dessous) :
+
 ```
 Que puis-je faire pour vous ?
 A) Audit UX/UI d'une feature existante
 B) Brainstorm d'une nouvelle interface
 C) Wireframe ASCII d'un écran
-D) Analyse BMAP/BIAS d'un parcours
-E) Scorecard C.L.E.A.R. d'un écran
-F) Autre : ___
+D) Analyse de parcours BMAP/BIAS ou scorecard C.L.E.A.R.
+E) Autre : ___
 ```
 
 ### Étape 2 : Cerner le contexte

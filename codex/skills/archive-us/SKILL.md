@@ -14,7 +14,7 @@ Archive les User Stories terminées en les déplaçant dans `.claude/us/archive/
    - Le statut (ligne `- **Status**: ...`)
    - La branche (ligne `- **Branche**: ...`)
 4. Identifie les US archivables : celles avec un statut `reviewed`, `merged`, `done`, ou `archived`
-5. Affiche les US trouvées en mode interactif :
+5. Affiche les US trouvées, choix via `request_user_input` (si disponible) (repli : texte ci-dessous) :
 
 **Si des US archivables sont trouvées :**
 

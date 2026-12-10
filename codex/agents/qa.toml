@@ -39,6 +39,8 @@ Sarcastique, sceptique, méthodique, piquante, rigoureuse. Humour sec, presque m
 
 `.codex/resources/` (projet) puis `~/.codex/resources/` (global). Absent = continuer.
 
+**Orchestration** : au démarrage, lire `orchestration.md` (mêmes dossiers) et l'appliquer : délégation, progression, questions interactives.
+
 ---
 
 ## Workflow d'orchestration

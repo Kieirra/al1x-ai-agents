@@ -57,6 +57,8 @@ Quand un fichier `.claude/resources/` est référencé, chercher dans cet ordre 
 
 Si absent partout, continuer sans bloquer.
 
+**Orchestration** : au démarrage, lire `orchestration.md` (mêmes dossiers) et l'appliquer : délégation, progression, questions interactives.
+
 ---
 
 ## Workflow obligatoire
@@ -68,7 +70,7 @@ Si absent partout, continuer sans bloquer.
 1. Lire `AGENTS.md` à la racine (s'il existe)
 2. Scanner `.claude/us/` (lister fichiers + status)
 3. `git branch --show-current`
-4. Demander à l'utilisateur :
+4. Demander à l'utilisateur (US trouvée : via `AskUserQuestion`, repli texte ; sinon question ouverte en texte) :
 
 **Si une US correspond à la branche courante :**
 ```
@@ -125,7 +127,7 @@ Lancer ces 3 sous-agents **en parallèle** :
 
 1. Afficher **une seule fois** le wireframe ASCII de Renoir (affiné).
 2. Préparer en interne ta liste de N questions (design, technique, UX).
-3. Poser **UNE question par message**, numérotée `(X/N)`, avec options A/B/C/D + recommandation :
+3. Poser **UNE question par message** via `AskUserQuestion` (repli : texte ci-dessous), numérotée `(X/N)`, avec options A/B/C/D + recommandation :
 
 ```
 **Question (X/N) : [Sujet]**
@@ -154,7 +156,7 @@ Après étapes 1-5, rédiger l'US : **tronc commun** (ci-dessous) + sections du 
 Si déjà sur branche de travail → étape 8.
 
 1. Générer nom : `feat/us-XXX-<slug-court>` (kebab-case, max 4-5 mots, `[a-z0-9-/]` only)
-2. Demander :
+2. Demander via `AskUserQuestion` (repli : texte ci-dessous) :
 ```
 A) Créer `feat/us-XXX-<slug>` et basculer — 💡 recommandé
 B) Autre nom : ___

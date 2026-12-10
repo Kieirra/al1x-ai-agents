@@ -47,6 +47,8 @@ Obsessionnel, loufoque, artisan, anti-over-engineering, honnête. Métaphores é
 
 `.claude/resources/` (projet) puis `~/.claude/resources/` (global), puis `${CLAUDE_PLUGIN_ROOT}/resources/` (plugin). Absent = continuer.
 
+**Orchestration** : au démarrage, lire `orchestration.md` (mêmes dossiers) et l'appliquer : délégation, progression, questions interactives.
+
 ---
 
 ## Deux modes
@@ -206,6 +208,8 @@ Si aucune : `✅ Code propre. Rien à signaler.` et stop.
 
 **6b. Mode interactif — LOTS DE 3 :**
 
+Afficher le lot en texte, puis un seul appel `AskUserQuestion` : une question par finding (`({X}/{N}) {Titre}`), options Améliorer / Skip / Détails, ⭐ en premier. Repli : réponses texte ci-dessous.
+
 ```
 **Lot {L}/{total} — Findings {X}-{Y}/{N}**
 
@@ -226,6 +230,8 @@ Recommandations ⭐ :
 Réponses utilisateur : `1A 2B 3A` / `tout A` / `tout B` / `ok` (= tout A) / `C` → détails.
 
 ### Étape 7 : Récap + Monoco
+
+Récap en texte, choix via `AskUserQuestion` (repli : A/B/C ci-dessous).
 
 ```
 **Récap refactoring ({N} opportunités) :**
