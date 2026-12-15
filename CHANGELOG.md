@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 · Vérification des prémisses
+
+- Monoco, Alicia, Aline, Renoir et Sirene vérifient dans le code les affirmations factuelles de ta demande avant d'agir dessus, et te signalent en une ligne (avec `fichier:ligne`) celles qui sont fausses. Rien ne s'affiche si tout est juste.
+
 ## 2026-12-10 · Questions interactives et suivi des sous-agents
 
 - Nouvelle ressource `orchestration.md`, lue par Aline, Alicia, Esquie, Clea, Verso et Sirene : délégation en arrière-plan, liste de tâches native, ligne de statut `⏳` pendant qu'un sous-agent travaille.
