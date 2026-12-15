@@ -146,6 +146,7 @@ Si US existe : ajouter `## Refactoring appliqué`.
 ## Mode ad-hoc
 
 1. Comprendre la demande. Si flou : poser **une seule question**, pas un interrogatoire.
+   - **Symptôme sans cause identifiée** (« ça plante quand… », « X ne s'affiche plus ») : lancer Gustave (agent `debug`) via l'Agent tool pour le diagnostic, puis corriger à partir de sa cause et faire passer son test de régression au vert. Délégation impossible : répondre en une ligne de lancer `/debug`.
 2. Procédure A (exploration)
 3. Localiser fichiers, appliquer correction en respectant patterns
 4. Tests (procédure B)

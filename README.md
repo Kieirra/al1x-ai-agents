@@ -97,6 +97,7 @@ Dans Codex, remplacer `/` par `$`. En plugin Claude Code, préfixer par `al:`.
 | `/reviewer` | Verso | Review : conventions, bugs, sécurité |
 | `/uxui` | Renoir | Audits et wireframes UX/UI |
 | `/audio` | Sirene | Trouve, prépare et intègre les sons, gère les volumes |
+| `/debug` | Gustave | Bug ou régression : prouve la cause par une reproduction, puis fait corriger |
 
 Les spécialistes (React, Tauri, Godot, NestJS, Storybook, corrections) sont appelés automatiquement par ces agents.
 

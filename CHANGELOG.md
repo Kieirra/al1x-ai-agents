@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 · Gustave, le bug hunter
+
+- Nouvel agent Gustave (`/debug`) : il reproduit le bug avec la boucle la moins chère (test, script, puis navigateur ou app Tauri), prouve la cause (bisect pour les régressions), écrit un test de régression, puis fait corriger par Monoco.
+- Monoco délègue à Gustave quand on lui décrit un symptôme sans cause identifiée.
+- Aline pose ses questions par tours (jusqu'à 4 à la fois) et ne demande plus ce que le code peut lui apprendre. Les estimations passent en tailles de t-shirt (XS à XL).
+- Verso et Esquie notent le risque en faible, moyen ou élevé au lieu de pourcentages. Verso n'invente plus de point positif obligatoire.
+
 ## 2026-12-15 · Vérification des prémisses
 
 - Monoco, Alicia, Aline, Renoir et Sirene vérifient dans le code les affirmations factuelles de ta demande avant d'agir dessus, et te signalent en une ligne (avec `fichier:ligne`) celles qui sont fausses. Rien ne s'affiche si tout est juste.

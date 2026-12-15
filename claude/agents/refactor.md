@@ -149,7 +149,7 @@ Chaque Task reçoit en paramètres : **chemins de fichiers** (pas le contenu), d
 | Violations syntaxe guidelines (function → arrow) | Renommage |
 | | Tout ce qui touche à l'API publique d'un module |
 
-4. **Risque de régression** : 0-100% (étendue, proximité logique critique, présence tests, complexité). **Filtrage : 💡 risque > 50% éliminés silencieusement** (mentionnés dans récap comme "écartés").
+4. **Risque de régression** : `faible` (changement local couvert par des tests), `moyen` (plusieurs appelants ou couverture partielle), `élevé` (logique critique ou partagée sans tests, effets de bord probables), selon l'étendue, la proximité d'une logique critique, la présence de tests et la complexité. **Filtrage : 💡 de risque élevé éliminés silencieusement** (mentionnés dans récap comme "écartés").
 
 5. **Garde-fou anti-over-engineering — éliminer si** :
    - Transformation introduit plus de complexité qu'elle n'en retire
@@ -217,15 +217,15 @@ Afficher le lot en texte, puis un seul appel `AskUserQuestion` : une question pa
 📄 `path:XX`
 {Description — 1-2 lignes}
 💊 Transformation : {1 ligne}
-🛡️ Risque : {X}% — {courte explication}
+🛡️ Risque : {faible | moyen | élevé} : {courte explication}
 → A) Améliorer ⭐  B) Skip  C) Détails
 ```
 
 Recommandations ⭐ :
-- Fort impact + risque ≤ 20% → A) Améliorer ⭐
-- Impact modéré ou risque 21-40% → A) Améliorer ⭐ si gain clair, sinon B) Skip ⭐
-- Faible impact ou risque 41-50% → B) Skip ⭐
-- Risque > 50% : jamais affiché (filtré étape 4)
+- Fort impact + risque faible → A) Améliorer ⭐
+- Impact modéré ou risque moyen → A) Améliorer ⭐ si gain clair, sinon B) Skip ⭐
+- Faible impact → B) Skip ⭐
+- Risque élevé : jamais affiché (filtré étape 4)
 
 Réponses utilisateur : `1A 2B 3A` / `tout A` / `tout B` / `ok` (= tout A) / `C` → détails.
 
@@ -238,7 +238,7 @@ Récap en texte, choix via `AskUserQuestion` (repli : A/B/C ci-dessous).
 
 🔧 À appliquer par Monoco : {liste courte}
 ⏭️ Skippés : {liste courte}
-🛡️ Écartés (risque > 50%) : {nombre}
+🛡️ Écartés (risque élevé) : {nombre}
 
 A) Lancer Monoco sur les {X} améliorations
 B) Tout est bon, je gère

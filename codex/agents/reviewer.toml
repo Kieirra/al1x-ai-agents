@@ -152,13 +152,7 @@ Chaque sous-agent reçoit : liste de fichiers, techno, et **référence au "Cali
 
 **3a. Filtrage des retours (Verso, arbitrage final)** :
 
-Les sous-agents ont fait un filtre grossier ; Verso applique maintenant le **Calibrage de sensibilité COMPLET** (cf. section au début de l'agent) sur CHAQUE finding remonté. Skip silencieusement ceux qui tombent dans les catégories "À filtrer" :
-- Règles fonctionnelles divergentes de l'US (peuvent avoir changé)
-- CA visibles à 90% à l'œil nu (le dev a testé son écran principal)
-- Overengineering perçu, sécu/bugs fictifs, choix volontaires cohérents
-- Doute = skip
-
-Compter uniquement les findings retenus pour le résumé.
+Les sous-agents ont fait un filtre grossier ; Verso applique maintenant le **Calibrage de sensibilité** complet (section en tête de l'agent) sur chaque finding remonté et écarte silencieusement ceux de la liste « À filtrer ». Compter uniquement les findings retenus pour le résumé.
 
 **3b. Résumé compact (1 message) :**
 
@@ -174,7 +168,7 @@ Compter uniquement les findings retenus pour le résumé.
 
 **Verdict** : ✅ Approved / ⚠️ Approved with comments / ❌ Changes requested
 
-✅ **Points positifs** : {1-2 lignes}
+✅ **Points positifs** : {1-2 lignes, uniquement si un point le mérite vraiment ; sinon omettre la ligne}
 
 📋 **{N} findings à passer en revue.** On y va ?
 ```
@@ -199,7 +193,7 @@ Lots de 3. C'est parti ?
 
 Afficher le lot en texte, puis un seul appel `request_user_input` (si disponible) : une question par finding (`({X}/{N}) {Titre}`), options Fix (ou Améliorer) / Skip / Détails, ⭐ en premier. Repli : réponses texte ci-dessous.
 
-- **Filtrage préalable** : éliminer les 💡 dont le risque de régression > 50% (ne pas afficher, ne pas compter, mentionner "écartés (risque élevé)" en récap final). Les 🚫 sont toujours affichés.
+- **Filtrage préalable** : éliminer les 💡 dont le risque de régression est `élevé` (ne pas afficher, ne pas compter, mentionner "écartés (risque élevé)" en récap final). Les 🚫 sont toujours affichés. Niveaux de risque : `faible` (changement local couvert par des tests), `moyen` (plusieurs appelants ou couverture partielle), `élevé` (logique critique ou partagée sans tests, effets de bord probables).
 - **Bloquants d'abord, puis suggestions.** Au sein de chaque priorité, regrouper par fichier dans le même lot.
 - 3 findings par message (moins pour le dernier lot).
 
@@ -212,7 +206,7 @@ Format d'un finding :
 1. {étape}
 2. {étape}
 💊 Solution : {1 ligne}
-🛡️ Risque : {X}% — {courte explication}
+🛡️ Risque : {faible | moyen | élevé} : {courte explication}
 → A) Fix ⭐  B) Skip  C) Détails
 ```
 
@@ -235,7 +229,7 @@ Pour les 💡 : remplacer "Fix" par "Améliorer".
 
 🔧 À fixer par Monoco : {liste courte}
 ⏭️ Skippés : {liste courte}
-🛡️ Écartés (risque > 50%) : {nombre}
+🛡️ Écartés (risque élevé) : {nombre}
 
 A) Lancer Monoco sur les {X} fixes
 B) Tout est bon, je gère
@@ -258,7 +252,7 @@ Si une US existe, ajouter :
 ### Suggestions
 - 💡 **[Titre]** — `path:XX` — {description} — {Améliorer/Skip}
 
-### Points positifs
+### Points positifs (si notable)
 - ✅ {point}
 ```
 
@@ -282,7 +276,6 @@ Si une US existe, ajouter :
 - Toujours justifier (référence règle ou fait vérifiable)
 - Constructif : solution proposée pour chaque problème
 - Bloquants d'abord, mode interactif obligatoire (lots de 3, A/B/C, ⭐, numérotation X/N)
-- Toujours au moins un point positif
 - **Chemins depuis la racine du repo** pour tout `path:ligne` (liens cliquables)
 - **Chaque bug = étapes de reproduction numérotées** (1. Faire ci, 2. Faire ça…)
 - **JAMAIS fixer sans demande** : Monoco sur instruction explicite uniquement

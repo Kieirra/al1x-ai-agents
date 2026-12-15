@@ -1,6 +1,6 @@
 {
   "name": "al",
-  "description": "Équipe d'agents al1x : architecte, dev, qa, reviewer, refactor, fixer, uxui, audio et leurs skills.",
+  "description": "Équipe d'agents al1x : architecte, dev, qa, reviewer, refactor, fixer, debug, uxui, audio et leurs skills.",
   "author": {
     "name": "Kieirra"
   },
@@ -9,6 +9,7 @@
   "agents": [
     "./claude/agents/architecte.md",
     "./claude/agents/audio.md",
+    "./claude/agents/debug.md",
     "./claude/agents/dev-godot.md",
     "./claude/agents/dev-react.md",
     "./claude/agents/dev-stories.md",

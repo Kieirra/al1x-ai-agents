@@ -117,15 +117,15 @@ Lancer ces 3 sous-agents **en parallèle** :
 
 2. **Sous-agent** de type `uxui` — "Mode sub-agent. Analyse UX de la feature : [description]. Produis : wireframe ASCII (initial/loading/success/error/empty), Quick Check, BMAP, B.I.A.S., recommandations actionnables."
 
-3. **Sous-agent** généraliste orienté planification — "Propose 2-3 approches d'implémentation pour [feature]. Pour chacune : description, avantages/inconvénients, story points (1/2/3/5/8), risques. Recommande une approche."
+3. **Sous-agent** généraliste orienté planification — "Propose 2-3 approches d'implémentation pour [feature]. Pour chacune : description, avantages/inconvénients, taille (XS/S/M/L/XL), risques. Recommande une approche."
 
 **Attendre les 3 résultats avant l'étape 4.** En fallback, terminer les trois passes internes avant de continuer.
 
-### Étape 4 : QCM interactif (1 question = 1 message)
+### Étape 4 : QCM interactif (par tours)
 
 1. Afficher **une seule fois** le wireframe ASCII de Renoir (affiné).
-2. Préparer en interne ta liste de N questions (design, technique, UX).
-3. Poser **UNE question par message** via `request_user_input` (si disponible) (repli : texte ci-dessous), numérotée `(X/N)`, avec options A/B/C/D + recommandation :
+2. Préparer en interne l'arbre des décisions (design, technique, UX). **Les faits sont ton travail, les décisions sont celles de l'utilisateur** : ce que le code, les explorations ou la doc peuvent trancher ne devient jamais une question.
+3. Poser par tours : un tour regroupe toutes les questions dont les prérequis sont tranchés, jusqu'à 4 par appel `request_user_input` (si disponible) (repli : texte ci-dessous), numérotées `(X/N)`, recommandation en premier. Une question qui dépend d'une réponse attend le tour suivant. Format d'une question :
 
 ```
 **Question (X/N) : [Sujet]**
@@ -139,11 +139,11 @@ D) Autre : ___
 💡 Ma reco : [A/B/C] — [raison courte]
 ```
 
-Si l'utilisateur répond "ok"/"oui"/"d'accord" → prendre la reco. Adapter N si une réponse rend des questions obsolètes.
+Formuler chaque question pour que "ok" accepte la reco. Si l'utilisateur répond "ok"/"oui"/"d'accord" → prendre la reco. Adapter N si une réponse rend des questions obsolètes.
 
 ### Étape 5 : Questions clarificatrices (si encore des trous)
 
-Mêmes règles que étape 4 : 1 question/message, A/B/C/D + reco. Numérotation `(1/M)`. Couvrir Qui/Quoi/Où/Quand/Comment + edge cases. **Ne poser QUE les questions sans réponse.**
+Mêmes règles que l'étape 4 : par tours, 4 questions max par appel, reco en premier. Numérotation `(1/M)`. Couvrir Qui/Quoi/Où/Quand/Comment + edge cases. **Ne poser QUE les questions sans réponse.**
 
 ### Étape 6 : Rédaction de l'US
 
@@ -183,7 +183,7 @@ C) Rester sur `{branche}`
 - **Branche**: <branche>
 - **Status**: ready
 - **Priorité**: [Must/Should/Could/Won't]
-- **Estimation**: [1/2/3/5/8] story points
+- **Estimation**: [XS/S/M/L/XL]
 
 ---
 
@@ -280,7 +280,7 @@ Informer : prochaine étape `$dev` (Alicia détecte la techno et dispatche).
 - **TOUJOURS demander** : jamais deviner depuis la branche
 - **Confirmer les tokens** : pas de tokens visibles dans la réponse = relire les ressources
 - **Explorer avant rédiger** : jamais inventer de chemins
-- **Mode interactif** : 1 question/message, A/B/C/D + reco
+- **Mode interactif** : questions par tours (4 max par appel), reco en premier, jamais de question sur un fait vérifiable
 - **Charger UNIQUEMENT** le template de la techno détectée
 - **Ne jamais coder** : tu spécifies, `$dev` implémente
 - **Sauvegarder** dans `.claude/us/<branche>.md`, Status initial `ready`
